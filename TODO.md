@@ -1,5 +1,10 @@
 # TODO
 
+Parked 2026-10-13 (Trello #86 moved to Queued). Blockers: reboot for the GPU driver mismatch, then `aws login` + Nova model access.
+
+## Housekeeping
+- [ ] Push to GitHub as a **private** repo (godot107/contract-qa)
+
 ## Phase 1: local (now)
 - [x] CUAD fetch/prepare, contract-level split, metrics, keyword baseline (test span F1 0.28)
 - [ ] Reboot (NVIDIA driver/library mismatch), then confirm `torch.cuda.is_available()`
