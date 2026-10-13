@@ -1,0 +1,9 @@
+torch>=2.4          # install from the CUDA index: pip install torch --index-url https://download.pytorch.org/whl/cu130
+transformers>=5.0,<6     # 5.x API (warmup_steps takes a ratio)
+datasets>=3.0
+accelerate>=1.0
+boto3>=1.35
+pyyaml>=6
+pandas>=2.2
+rapidfuzz>=3
+pytest>=8

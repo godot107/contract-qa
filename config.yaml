@@ -1,0 +1,52 @@
+# Single source of truth for data, models, Bedrock and prices.
+data:
+  url: https://github.com/TheAtticusProject/cuad/raw/main/data.zip   # CUAD v1, CC BY 4.0
+  # Ten business-critical clause types (of 41): enough to compare systems, small enough for 6 GB VRAM.
+  categories:
+    - Agreement Date
+    - Effective Date
+    - Expiration Date
+    - Renewal Term
+    - Governing Law
+    - Termination For Convenience
+    - Anti-Assignment
+    - Cap On Liability
+    - Non-Compete
+    - Audit Rights
+  val_frac: 0.1          # of training CONTRACTS (never split a contract across sets)
+  seed: 42
+
+local:
+  base_model: deepset/roberta-base-squad2   # SQuAD 2.0 checkpoint: also the zero-shot baseline
+  max_length: 384
+  stride: 128
+  neg_ratio: 1.0          # negative windows kept per positive window (CUAD paper downsamples negatives)
+  epochs: 3
+  lr: 3.0e-5
+  batch_size: 8
+  grad_accum: 2
+  fp16: true
+  max_answer_tokens: 160  # clauses are long
+  n_best: 20
+  models_dir: models
+
+bedrock:
+  region: us-east-1
+  # Cross-region inference profiles. Nova is AWS first-party (the EDU account can't use
+  # Marketplace models such as Claude). Check access in the console before the first run.
+  models:
+    nova-micro: us.amazon.nova-micro-v1:0
+    nova-lite: us.amazon.nova-lite-v1:0
+    nova-pro: us.amazon.nova-pro-v1:0
+  max_usd: 2.00          # preflight refuses any run estimated above this
+  max_output_tokens: 3000
+
+prices:                  # USD per 1M tokens, on-demand list prices
+  verified: false        # check https://aws.amazon.com/bedrock/pricing/ before a paid run
+  nova-micro: {in: 0.035, out: 0.14}
+  nova-lite: {in: 0.06, out: 0.24}
+  nova-pro: {in: 0.80, out: 3.20}
+
+eval:
+  jaccard: 0.5           # CUAD's span-match criterion
+  n_boot: 1000
