@@ -7,9 +7,10 @@ Parked 2026-10-13 (Trello #86 moved to Queued). Blockers: reboot for the GPU dri
 
 ## Phase 1: local (now)
 - [x] CUAD fetch/prepare, contract-level split, metrics, keyword baseline (test span F1 0.28)
-- [ ] Reboot (NVIDIA driver/library mismatch), then confirm `torch.cuda.is_available()`
-- [ ] Zero-shot SQuAD2 model on val/test (GPU)
-- [ ] Fine-tune roberta-cuad10 (3 epochs, fp16), tune the threshold on val, score test
+- [x] GPU works (RTX 5060 Ti 16 GB since 2026-12-03)
+- [x] Zero-shot SQuAD2 model on val/test (2026-12-08): test span F1 0.041 [0.028, 0.055], presence F1 0.718
+- [x] Fine-tune roberta-cuad10 (3 epochs, fp16, 10 min on the 5060 Ti), threshold on val (11.7): test span F1
+      **0.819 [0.797, 0.842]** (P 0.774 R 0.869), presence F1 0.897, token F1 0.874, 106 ms/question. Log: logs/gpu-20261208.log
 - [ ] Per-category table plus a PR curve from margins; error analysis on 20 misses
 
 ## Phase 2: Bedrock

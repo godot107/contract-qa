@@ -8,3 +8,4 @@ __pycache__/
 results/*
 !results/*.md
 !results/*.png
+logs/
