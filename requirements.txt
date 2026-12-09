@@ -3,6 +3,7 @@ transformers>=5.0,<6     # 5.x API (warmup_steps takes a ratio)
 datasets>=3.0
 accelerate>=1.0
 boto3>=1.35
+botocore[crt]          # aws login credential provider
 pyyaml>=6
 pandas>=2.2
 rapidfuzz>=3

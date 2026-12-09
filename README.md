@@ -23,11 +23,27 @@ Test set: 102 contracts, 1,020 questions; 55% of questions have a clause.
 
 | System | Span F1 | Presence F1 | Token F1 | Latency/question | $/1k questions | Quotes grounded |
 |---|---|---|---|---|---|---|
-| Keyword rules | 0.277 | 0.755 | 0.298 | <1 ms | 0 | 100% |
-| *fine-tuned, zero-shot and Nova runs pending* | | | | | | |
+| **Fine-tuned RoBERTa (125M, 10 min on one GPU)** | **0.819** (0.797–0.842) | **0.897** | **0.874** | 106 ms (GPU) | ~0 (local) | 100% |
+| Amazon Nova Pro, prompted | 0.623 (0.595–0.652) | 0.844 | 0.691 | 553 ms | $0.99 | 98% |
+| Amazon Nova Lite, prompted | 0.607 (0.571–0.640) | 0.849 | 0.629 | 364 ms | $0.07 | 97% |
+| Amazon Nova Micro, prompted | 0.572 (0.535–0.607) | 0.838 | 0.583 | 198 ms | $0.04 | 95% |
+| Keyword rules | 0.277 (0.241–0.312) | 0.755 | 0.298 | <1 ms | 0 | 100% |
+| Same RoBERTa, no contract training (SQuAD 2.0 only) | 0.041 (0.028–0.055) | 0.718 | 0.102 | 97 ms | ~0 | 100% |
 
-The keyword baseline usually knows *whether* a clause is present, but rarely quotes the right
-sentence.
+Ranges are 90% bootstrap intervals over contracts. Nova latency is per contract (all ten questions in one call)
+divided by ten. All three Nova runs on the full test set cost $1.13 together (2026-12-08).
+
+1. **Fine-tuning wins clearly.** The fine-tuned model beats the best Nova model by 0.20 span F1 (paired bootstrap
+   90% range 0.16–0.23; better in 100% of resamples), at a fifth of the latency and no per-question cost.
+2. **But only after training on contracts.** The same model trained only on general Q&A (SQuAD) scores 0.04: it
+   rarely dares to answer. Ten minutes on CUAD's training contracts is the whole difference.
+3. **Bigger Nova helps a little.** Pro is 14x the price of Lite for +0.016 span F1, a gap the data can't separate
+   from zero (paired range -0.01 to +0.05).
+4. **The prompted models know *whether* a clause is there** (presence F1 0.84–0.85, near the fine-tune's 0.90) but
+   quote different boundaries than the annotators. The biggest gap is Agreement Date (Nova Pro 0.11 vs 0.90): likely
+   a boundary convention (just the date vs the annotated phrase), not yet checked in the error analysis.
+5. **Prompted quotes are mostly real.** 95–98% of Nova's quotes are found in the contract (fuzzy match ≥ 90);
+   3–7 of 102 replies per model did not parse as JSON.
 
 ## Run
 

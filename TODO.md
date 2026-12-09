@@ -14,10 +14,11 @@ Parked 2026-10-13 (Trello #86 moved to Queued). Blockers: reboot for the GPU dri
 - [ ] Per-category table plus a PR curve from margins; error analysis on 20 misses
 
 ## Phase 2: Bedrock
-- [ ] `aws login`; enable Nova access; verify prices and set `prices.verified: true`
-- [ ] Smoke: `eval-bedrock --model nova-micro --limit 3`; check parse failures and grounding
-- [ ] Full test on nova-micro, nova-lite, nova-pro (est. ~$1.50 total)
-- [ ] Paired bootstrap on span F1: fine-tuned vs best Nova; cost and latency table
+- [x] `aws login`; Nova access works; prices verified against the AWS Pricing API 2026-12-08 (`botocore[crt]` added for aws login creds)
+- [x] Smoke: 3 contracts, 0 parse failures, $0.0001
+- [x] Full test 2026-12-08: span F1 micro 0.572, lite 0.607, pro 0.623; $1.13 total; grounded 95-98%, parse failures 7/3/4
+- [x] Paired bootstrap: fine-tuned - Nova Pro = +0.196 [0.161, 0.227]; Pro - Lite = +0.016 [-0.013, 0.047]. README table
+- [ ] Error analysis: Nova Agreement Date 0.11 vs fine-tune 0.90 (boundary convention?), Effective Date 0.32
 
 ## Phase 3: SageMaker (MLOps depth, #86)
 - [ ] CloudFormation: budget stack, execution role, S3 bucket; CloudBurn scan + CI

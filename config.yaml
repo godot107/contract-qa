@@ -42,7 +42,7 @@ bedrock:
   max_output_tokens: 3000
 
 prices:                  # USD per 1M tokens, on-demand list prices
-  verified: false        # check https://aws.amazon.com/bedrock/pricing/ before a paid run
+  verified: true         # 2026-12-08 vs AWS Pricing API (us-east-1 on-demand)
   nova-micro: {in: 0.035, out: 0.14}
   nova-lite: {in: 0.06, out: 0.24}
   nova-pro: {in: 0.80, out: 3.20}
