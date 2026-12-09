@@ -18,7 +18,11 @@ Parked 2026-10-13 (Trello #86 moved to Queued). Blockers: reboot for the GPU dri
 - [x] Smoke: 3 contracts, 0 parse failures, $0.0001
 - [x] Full test 2026-12-08: span F1 micro 0.572, lite 0.607, pro 0.623; $1.13 total; grounded 95-98%, parse failures 7/3/4
 - [x] Paired bootstrap: fine-tuned - Nova Pro = +0.196 [0.161, 0.227]; Pro - Lite = +0.016 [-0.013, 0.047]. README table
-- [ ] Error analysis: Nova Agreement Date 0.11 vs fine-tune 0.90 (boundary convention?), Effective Date 0.32
+- [x] Error analysis (12-09, scripts/boundary_check.py): boundary convention confirmed. Nova quotes the sentence, gold is the
+      date (Agreement Date: 64/72 answers contain gold, 9 strict). Containment-relaxed span F1: FT 0.836, Pro 0.787,
+      Lite 0.735, Micro 0.692; FT - Pro = +0.048 [0.017, 0.080]. Nova also skips blank template dates (21 misses).
+- [ ] Prompt v2: "quote the shortest exact span; for dates quote only the date, including blanks like [ ]" + 2 examples;
+      rerun Pro + Lite (~$1.10) to see how much of the 0.20 strict gap a prompt fix closes
 
 ## Phase 3: SageMaker (MLOps depth, #86)
 - [ ] CloudFormation: budget stack, execution role, S3 bucket; CloudBurn scan + CI

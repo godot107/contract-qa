@@ -39,9 +39,13 @@ divided by ten. All three Nova runs on the full test set cost $1.13 together (20
    rarely dares to answer. Ten minutes on CUAD's training contracts is the whole difference.
 3. **Bigger Nova helps a little.** Pro is 14x the price of Lite for +0.016 span F1, a gap the data can't separate
    from zero (paired range -0.01 to +0.05).
-4. **The prompted models know *whether* a clause is there** (presence F1 0.84–0.85, near the fine-tune's 0.90) but
-   quote different boundaries than the annotators. The biggest gap is Agreement Date (Nova Pro 0.11 vs 0.90): likely
-   a boundary convention (just the date vs the annotated phrase), not yet checked in the error analysis.
+4. **Much of Nova's gap is where it starts and stops quoting.** The annotators mark just the date ("August 24,
+   1995"); Nova quotes the whole opening sentence around it. On Agreement Date, 64 of Nova Pro's 72 answers contain
+   the right date but only 9 pass the strict overlap test (score 0.11 vs the fine-tune's 0.90). Counting a quote
+   that *contains* the gold text as a hit (`scripts/boundary_check.py`), span F1 becomes fine-tuned 0.836, Pro 0.787,
+   Lite 0.735, Micro 0.692: the fine-tune still wins, but by 0.05 (paired 0.02–0.08), not 0.20. That relaxed rule
+   forgives any over-long quote, so it flatters the prompted models; the truth is between the two numbers. Nova also
+   skips blank template dates ("[ ] day of [ ], 2020") that the annotators marked: 21 of its misses on Agreement Date.
 5. **Prompted quotes are mostly real.** 95–98% of Nova's quotes are found in the contract (fuzzy match ≥ 90);
    3–7 of 102 replies per model did not parse as JSON.
 
